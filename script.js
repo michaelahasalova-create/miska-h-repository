@@ -116,7 +116,7 @@ function startRound() {
   const deck = shuffle(createDeck());
   G.round++; G.startingPlayer = 1 - G.startingPlayer; G.currentPlayer = G.startingPlayer;
   G.players = G.players.map(p => newPlayer(p.total));
-  G.players.forEach(p => { p.hand = deck.splice(0, 14); p.stash = deck.splice(0, 11); });
+  G.players.forEach(p => { p.hand = deck.splice(0, 12); p.stash = deck.splice(0, 9); });
   G.drawPile = deck; G.discardPile = []; G.melds = {}; G.roundResult = null;
   G.turn = { mustUse: null }; G.phase = 'handover'; G.status = 'inRound';
   return res(true, `Round ${G.round} begins. ${pname(G.currentPlayer)} goes first.`);
@@ -227,7 +227,7 @@ function endRound(out) {
       m.slots.forEach(s => { melded += cardPoints(CARDS[s.id]); });
       if (m.slots.length >= 7) (m.slots.some(s => s.wild) ? dirty++ : clean++);
     });
-    const buraco = clean * 500 + dirty * 300, outBonus = out === i ? 100 : 0;
+    const buraco = clean * 400 + dirty * 200, outBonus = out === i ? 100 : 0;
     const deduct = [...p.hand, ...p.stash].reduce((a, id) => a + cardPoints(CARDS[id]), 0);
     const round = melded + buraco + outBonus - deduct;
     p.total += round;
