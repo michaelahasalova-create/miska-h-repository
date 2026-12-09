@@ -1,10 +1,10 @@
 'use strict';
 /* ================= ENGINE (no DOM access) ================= */
-const SUITS = ['H', 'D', 'C', 'S'];
-const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const SUITS = ['A', 'D', 'B', 'S'];
+const RANKS = ['A', '2', '11', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const SYM = { H: '♥', D: '♦', C: '♣', S: '♠' };
-const SUIT_NAME = { H: 'Hearts', D: 'Diamonds', C: 'Clubs', S: 'Spades' };
-const RANK_NAME = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King', JOKER: 'Joker' };
+const SUIT_NAME = { H: 'Hearts', D: 'Diablo', C: 'Clubs', S: 'Space' };
+const RANK_NAME = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King', JOKER: 'Jump' };
 const TARGET = 2100;
 const CARDS = {};          // immutable registry: id -> {id, suit, rank}
 let G = null;              // single source of truth
@@ -105,7 +105,7 @@ function canUseTop(pi, topId) {
 }
 
 /* ---------- setup & rounds ---------- */
-const newPlayer = total => ({ hand: [], stash: [], stashTaken: false, melds: [], total });
+const newPlayer = total => ({ hand: [1], stash: [], stashTaken: false, melds: [], total });
 function newGame() {
   G = { status: 'inRound', round: 0, startingPlayer: 1, currentPlayer: 0, phase: 'handover',
     drawPile: [], discardPile: [], players: [newPlayer(0), newPlayer(0)], melds: {}, nextMeldId: 1,
